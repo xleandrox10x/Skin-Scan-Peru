@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Syne:wght@600;700;800&display=swap');
+
+/* ═══════════════════════════════════════════
+   CSS VARIABLES
+═══════════════════════════════════════════ */
+:root {
+  /* Sidebar */
+  --sb-bg:          #0b0d14;
+  --sb-border:      rgba(255,255,255,0.055);
+  --sb-text:        #6b7194;
+  --sb-text-hover:  rgba(255,255,255,0.78);
+
+  /* Accent */
+  --accent:         #3b6ef5;
+  --accent-hover:   #2d5ce8;
+  --accent-dim:     rgba(59,110,245,0.12);
+  --accent-glow:    rgba(59,110,245,0.25);
+  --teal:           #0ea5a0;
+  --teal-hover:     #0b8f8a;
+  --teal-dim:       rgba(14,165,160,0.12);
+
+  /* Surfaces */
+  --surface:        #ffffff;
+  --surface-2:      #f6f8fd;
+  --surface-3:      #edf0f8;
+  --surface-dark:   #f0f3fc;
+
+  /* Border */
+  --border:         #e1e5f2;
+  --border-strong:  #c8cde0;
+
+  /* Text */
+  --text-1:  #0c1020;
+  --text-2:  #46506e;
+  --text-3:  #8e96b4;
+  --text-4:  #b4bace;
+
+  /* Semantic */
+  --green:     #16a34a;
+  --green-bg:  #dcfce7;
+  --green-dim: rgba(22,163,74,0.1);
+  --amber:     #b45309;
+  --amber-bg:  #fef3c7;
+  --red:       #dc2626;
+  --red-bg:    #fee2e2;
+  --red-dim:   rgba(220,38,38,0.1);
+
+  /* Typography */
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  /* Radius */
+  --r-xs:  4px;
+  --r-sm:  8px;
+  --r-md:  12px;
+  --r-lg:  16px;
+  --r-xl:  20px;
+  --r-2xl: 28px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.14), 0 4px 12px rgba(0,0,0,0.06);
+  --shadow-xl: 0 32px 80px rgba(0,0,0,0.18), 0 8px 24px rgba(0,0,0,0.08);
+
+  /* Transitions */
+  --transition: 150ms ease;
+  --transition-md: 220ms ease;
+}
+
+/* ═══════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  font-family: var(--font-body);
+  background: var(--surface-3);
+  color: var(--text-1);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+
+a { text-decoration: none; color: var(--accent); }
+button { font-family: var(--font-body); cursor: pointer; }
+input, textarea, select { font-family: var(--font-body); }
+img { display: block; max-width: 100%; }
+
+/* ═══════════════════════════════════════════
+   UTILITY CLASSES
+═══════════════════════════════════════════ */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
