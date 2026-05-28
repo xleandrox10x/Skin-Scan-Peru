@@ -60,6 +60,24 @@ export default function HistoryPage() {
     })
   }, [history, from, to])
 
+  // If user is guest, show the locked banner page
+  if (plan === 'guest') {
+    return (
+      <div className={s.page}>
+        <div className={s.emptyState}>
+          <div style={{ width: 56, height: 56, background: 'var(--surface-2)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 6 }}>
+            <i className="ti ti-lock" style={{ fontSize: 22, color: 'var(--text-3)' }} />
+          </div>
+          <h3>Historial bloqueado</h3>
+          <p>Mejora a Plus o Premium para guardar tus análisis, comparar imágenes y descargar reportes en PDF.</p>
+          <button className={s.presetBtn} onClick={() => window.location.href = '/plans'}>
+            <i className="ti ti-crown" /> Ver planes
+          </button>
+        </div>
+      </div>
+    )
+  }
+
   const selectedItems = useMemo(
     () => filtered.filter(item => selectedIds.includes(item.id)),
     [filtered, selectedIds],

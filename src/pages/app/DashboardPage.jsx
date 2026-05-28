@@ -1,18 +1,22 @@
 import { useNavigate } from 'react-router-dom'
+import { useState } from 'react'
 import { useAuth } from '@/context/AuthContext'
 import { useAnalysis } from '@/context/AnalysisContext'
 import { RiskBadge } from '@/components/RiskBadge'
 import { formatDate } from '@/utils/date'
 import s from './Dashboard.module.css'
+import h from './History.module.css'
 
 export default function DashboardPage() {
   const { user, plan, usedToday, dailyLimit, quotaPct } = useAuth()
   const { history } = useAnalysis()
   const navigate = useNavigate()
+  const [paywallOpen, setPaywallOpen] = useState(false)
 
   const recent = history.slice(0, 4)
 
   return (
+    <>
     <div className={s.page}>
       {/* Welcome card */}
       <div className={s.welcomeCard}>
@@ -58,9 +62,16 @@ export default function DashboardPage() {
             <i className="ti ti-trending-up" style={{ fontSize: 17, color: 'var(--text-4)' }} />
           </div>
           <div className={s.statValue}>{history.length}</div>
-          <button className={s.statLink} onClick={() => navigate('/history')}>
-            Ver Historial <i className="ti ti-chevron-right" />
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 'auto' }}>
+            <button className={s.statLink} onClick={() => navigate('/history')}>
+              Ver Historial <i className="ti ti-chevron-right" />
+            </button>
+            {plan === 'guest' && (
+              <button className={s.lockBtn} onClick={() => setPaywallOpen(true)} title="Historial bloqueado">
+                <i className="ti ti-lock" />
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -93,5 +104,21 @@ export default function DashboardPage() {
         </div>
       )}
     </div>
+
+      {paywallOpen && (
+        <div className={h.paywallOverlay}>
+          <div className={h.paywallModal}>
+            <h3>Historial bloqueado</h3>
+            <p>Mejora a Plus o Premium para guardar tus análisis, comparar imágenes y descargar reportes en PDF.</p>
+            <div className={h.paywallActions}>
+              <button className={h.paywallClose} onClick={() => setPaywallOpen(false)}>Cerrar</button>
+              <button className={h.paywallAction} onClick={() => window.location.href = '/plans'}>
+                Ver planes
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   )
 }

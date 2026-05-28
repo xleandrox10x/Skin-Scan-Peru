@@ -1,12 +1,16 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import { useAuth } from '@/context/AuthContext'
 import s from './Auth.module.css'
 
 export default function ForgotPage() {
+  const { resetPasswordRequest } = useAuth()
   const [email, setEmail]       = useState('')
   const [error, setError]       = useState('')
-  const [sent, setSent]         = useState(false)
+  const [sent, setSent]         = useState(false) 
   const [loading, setLoading]   = useState(false)
+  const navigate = useNavigate()
 
   async function handleSubmit(ev) {
     ev.preventDefault()
@@ -14,10 +18,23 @@ export default function ForgotPage() {
       setError('Ingresa un correo electrónico válido.')
       return
     }
+
     setLoading(true)
-    await new Promise(r => setTimeout(r, 800))
-    setLoading(false)
-    setSent(true)
+    try {
+      const res = await resetPasswordRequest(email)
+      if (res && res.found) {
+        navigate('/reset', { state: { email } })
+        return
+      }
+      setError('Correo no encontrado.')
+    } catch (err) {
+      const message = err?.message || err?.msg || 'No se pudo enviar la solicitud. Intenta nuevamente.'
+      setError(message === 'Failed to fetch'
+        ? 'No se pudo conectar con el servidor. Verifica que el backend esté encendido.'
+        : message)
+    } finally {
+      setLoading(false)
+    }
   }
 
   if (sent) {
@@ -27,13 +44,15 @@ export default function ForgotPage() {
           <div style={{ width: 56, height: 56, background: 'var(--green-bg)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem', fontSize: 26, color: 'var(--green)' }}>
             <i className="ti ti-mail-check" />
           </div>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 20, marginBottom: 8 }}>Revisa tu correo</h2>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 20, marginBottom: 8 }}>Solicitud recibida</h2>
           <p style={{ fontSize: 13, color: 'var(--text-2)', lineHeight: 1.6, marginBottom: '1.5rem' }}>
-            Si el correo <strong>{email}</strong> está registrado, recibirás un enlace de recuperación en los próximos minutos.
+            Si el correo <strong>{email}</strong> está registrado, pronto podrás restablecer tu contraseña.
           </p>
-          <Link to="/login" className={s.backLink}>
-            <i className="ti ti-arrow-left" /> Volver al inicio de sesión
-          </Link>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'center' }}>
+            <Link to="/reset" className={s.submitBtn} style={{ textDecoration: 'none' }}>
+              <span>Ir a restablecer contraseña</span>
+            </Link>
+          </div>
         </div>
       </div>
     )
@@ -43,7 +62,7 @@ export default function ForgotPage() {
     <div className={s.card}>
       <div className={s.cardHeader}>
         <h2>Recuperar contraseña</h2>
-        <p>Te enviaremos un enlace de acceso seguro</p>
+        <p>Verifica tu correo y luego ingresa una nueva contraseña.</p>
       </div>
 
       <form className={s.form} onSubmit={handleSubmit} noValidate>
@@ -57,7 +76,7 @@ export default function ForgotPage() {
           {error && <span className={s.fieldError}>{error}</span>}
         </div>
         <button type="submit" className={s.submitBtn} disabled={loading}>
-          {loading ? <Spinner /> : <><span>Enviar Enlace</span><i className="ti ti-send" style={{fontSize:15}} /></>}
+          {loading ? <Spinner /> : <><span>Enviar solicitud</span><i className="ti ti-send" style={{fontSize:15}} /></>}
         </button>
       </form>
 

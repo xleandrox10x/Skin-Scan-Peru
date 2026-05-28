@@ -50,15 +50,35 @@ export default function RegisterPage() {
     return e
   }
 
-  async function handleSubmit(ev) {
-    ev.preventDefault()
-    const e = validate()
-    if (Object.keys(e).length) { setErrors(e); return }
-    setLoading(true)
-    await new Promise(r => setTimeout(r, 700))
-    register(form.firstName, form.lastName, form.email, form.password)
-    navigate('/dashboard')
+async function handleSubmit(ev) {
+  ev.preventDefault()
+  const e = validate()
+  if (Object.keys(e).length) { setErrors(e); return }
+
+  setLoading(true)
+  try {
+    await register(form.firstName, form.lastName, form.email, form.password)
+    navigate('/login')          // después del registro redirige al login
+  } catch (err) {
+    if (err.errores) {
+      const mapped = {}
+      const fieldMap = {
+        nombre: 'firstName',
+        apellido: 'lastName',
+        email: 'email',
+        password: 'password',
+      }
+      Object.entries(err.errores).forEach(([key, value]) => {
+        mapped[fieldMap[key] ?? key] = value
+      })
+      setErrors(mapped)
+    } else {
+      setErrors({ general: err.message || 'Error al crear la cuenta.' })
+    }
+  } finally {
+    setLoading(false)               // siempre quita el spinner al terminar
   }
+}
 
   return (
     <div className={s.card}>
@@ -66,6 +86,7 @@ export default function RegisterPage() {
         <h2>Crear cuenta</h2>
         <p>Comienza gratis con 5 análisis diarios</p>
       </div>
+      {errors.general && <span className={s.fieldError}>{errors.general}</span>}
 
       <form className={s.form} onSubmit={handleSubmit} noValidate>
 

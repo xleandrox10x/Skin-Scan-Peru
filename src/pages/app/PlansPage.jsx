@@ -26,7 +26,7 @@ const PLANS = {
     name: 'Plus',
     icon: 'ti-star',
     iconClass: 'plus',
-    monthly: 19,
+    monthly: 19.9,
     yearly: 190,
     features: [
       { label: '50 escaneos por día',     ok: true },
@@ -43,7 +43,7 @@ const PLANS = {
     name: 'Premium',
     icon: 'ti-crown',
     iconClass: 'premium',
-    monthly: 49,
+    monthly: 29.9,
     yearly: 490,
     features: [
       { label: 'Escaneos ilimitados',      ok: true },

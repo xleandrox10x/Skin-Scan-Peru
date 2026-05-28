@@ -4,6 +4,7 @@ import AuthLayout from '@/pages/auth/AuthLayout'
 import LoginPage from '@/pages/auth/LoginPage'
 import RegisterPage from '@/pages/auth/RegisterPage'
 import ForgotPage from '@/pages/auth/ForgotPage'
+import ResetPage from '@/pages/auth/ResetPage'
 import AppLayout from '@/pages/app/AppLayout'
 import DashboardPage from '@/pages/app/DashboardPage'
 import ScannerPage from '@/pages/app/ScannerPage'
@@ -29,6 +30,7 @@ export default function App() {
         <Route path="/login"    element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/forgot"   element={<ForgotPage />} />
+        <Route path="/reset" element={<ResetPage />} />
       </Route>
 
       {/* Protected app routes */}

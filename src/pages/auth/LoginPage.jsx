@@ -26,9 +26,21 @@ export default function LoginPage() {
     const e = validate()
     if (Object.keys(e).length) { setErrors(e); return }
     setLoading(true)
-    await new Promise(r => setTimeout(r, 600))
-    login(email, password)
-    navigate('/dashboard')
+    try {
+      await login(email, password)
+      navigate('/dashboard')
+    } catch (err) {
+      if (err.errores) {
+        const mapped = {}
+        if (err.errores.email) mapped.email = err.errores.email
+        if (err.errores.password) mapped.password = err.errores.password
+        setErrors(mapped)
+      } else {
+        setErrors({ general: err.message || 'Correo o contraseña incorrectos.' })
+      }
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -37,6 +49,7 @@ export default function LoginPage() {
         <h2>Bienvenido de vuelta</h2>
         <p>Ingresa tus credenciales para continuar</p>
       </div>
+      {errors.general && <span className={s.fieldError}>{errors.general}</span>}
 
       <form className={s.form} onSubmit={handleSubmit} noValidate>
         {/* Email */}

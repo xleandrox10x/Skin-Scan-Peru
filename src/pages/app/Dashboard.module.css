@@ -55,6 +55,13 @@
 .statLink:hover { gap: 6px; }
 .statLink i { font-size: 13px; }
 
+.lockBtn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
+  background: white; color: var(--text-3); cursor: pointer;
+}
+.lockBtn i { font-size: 15px; }
+
 .miniBar { height: 4px; background: var(--surface-3); border-radius: 2px; overflow: hidden; margin: 8px 0 4px; }
 .miniBarFill { height: 100%; border-radius: 2px; transition: width 0.4s; }
 
